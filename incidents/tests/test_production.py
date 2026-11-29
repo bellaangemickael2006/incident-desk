@@ -10,7 +10,7 @@ class ProductionConfigurationTests(SimpleTestCase):
         env.update({
             'DJANGO_SETTINGS_MODULE': 'config.settings.production',
             'DJANGO_SECRET_KEY': secrets.token_urlsafe(50),
-            'DATABASE_URL': 'postgresql://test:test@localhost/course',
+            'DATABASE_URL': 'postgresql://test:test@localhost/course',  # pragma: allowlist secret
             'DJANGO_ALLOWED_HOSTS': 'incident.example.invalid',
             'DJANGO_CSRF_TRUSTED_ORIGINS': 'https://incident.example.invalid',
         })

@@ -142,7 +142,7 @@ class SessionTests(TestCase):
         session["anonymous_note"] = "synthetic"
         session.save()
         old = session.session_key
-        self.assertTrue(self.client.login(username="reporter", password="test-password-only"))
+        self.assertTrue(self.client.login(username="reporter", password="test-password-only"))  # pragma: allowlist secret
         self.assertNotEqual(self.client.session.session_key, old)
         from django.contrib.sessions.models import Session
         self.assertFalse(Session.objects.filter(session_key=old).exists())

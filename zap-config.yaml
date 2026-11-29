@@ -1,0 +1,4 @@
+# OWASP ZAP baseline rules for Incident Desk.
+# Format: one rule per line as "<ZAP rule id><TAB>IGNORE|WARN|FAIL<TAB>(<name>)".
+# No rule is ignored here: every ZAP warning is reported in the artifact.
+# Add an entry only after triaging a finding and documenting why it is a false positive.

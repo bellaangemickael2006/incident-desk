@@ -7,7 +7,7 @@ import django
 django.setup()
 from django.test import Client
 client=Client(HTTP_HOST="localhost")
-assert client.login(username="lab-alice",password="local-training-only"), "Seed the local training fixture first."
+assert client.login(username="lab-alice",password="local-training-only"), "Seed the local training fixture first."  # pragma: allowlist secret
 normal=client.get('/training/search/',{'q':'laptop'}).content.decode()
 quote=client.get('/training/search/',{'q':"'"}).content.decode()
 attack=client.get('/training/search/',{'q':"%' OR 1=1 -- "}).content.decode()

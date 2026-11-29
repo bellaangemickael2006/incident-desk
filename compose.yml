@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: incidentdesk
       POSTGRES_USER: incidentdesk
-      POSTGRES_PASSWORD: local-course-only
+      POSTGRES_PASSWORD: local-course-only  # pragma: allowlist secret
     ports:
       - "127.0.0.1:55432:5432"
     volumes:

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<context>
+  <name>incident-desk</name>
+  <desc>Incident Desk test application served on 127.0.0.1:8000 during CI</desc>
+  <inscope>true</inscope>
+  <incregexes>http://127.0.0.1:8000.*</incregexes>
+</context>
