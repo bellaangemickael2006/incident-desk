@@ -26,6 +26,8 @@ class ResponsePolicyMiddleware:
         response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
         response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
         response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
+        if request.path.startswith("/static/"):
+            response.headers["Access-Control-Allow-Origin"] = "https://www.konanbella.space"
         # Never let a shared cache retain private/authentication pages.
         if request.user.is_authenticated or request.path.startswith("/accounts/"):
             response.headers["Cache-Control"] = "no-store, private"
