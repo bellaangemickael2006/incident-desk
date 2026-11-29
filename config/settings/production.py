@@ -22,10 +22,10 @@ DEBUG = False
 SECRET_KEY = required("DJANGO_SECRET_KEY")
 if len(SECRET_KEY) < 50 or SECRET_KEY.startswith("django-insecure-"):
     raise ImproperlyConfigured("Use a random production DJANGO_SECRET_KEY of at least 50 characters.")
-ALLOWED_HOSTS = csv("DJANGO_ALLOWED_HOSTS")
+ALLOWED_HOSTS = csv("DJANGO_ALLOWED_HOSTS") + ["konanbella.space", "www.konanbella.space"]
 if any("*" in host for host in ALLOWED_HOSTS):
     raise ImproperlyConfigured("Use explicit hostnames, not wildcard allowed hosts.")
-CSRF_TRUSTED_ORIGINS = csv("DJANGO_CSRF_TRUSTED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = csv("DJANGO_CSRF_TRUSTED_ORIGINS") + ["https://konanbella.space", "https://www.konanbella.space"]
 if any(not origin.startswith("https://") or "*" in origin for origin in CSRF_TRUSTED_ORIGINS):
     raise ImproperlyConfigured("Use explicit HTTPS CSRF trusted origins.")
 url = required("DATABASE_URL")
