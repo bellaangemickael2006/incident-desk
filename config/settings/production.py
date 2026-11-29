@@ -35,6 +35,7 @@ DATABASES = {"default": dj_database_url.parse(url, conn_max_age=0, ssl_require=T
 DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
+CSRF_COOKIE_HTTPONLY = True
 SECURE_SSL_REDIRECT = True
 # Only deploy these settings behind a trusted proxy that sets/overwrites this header.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
